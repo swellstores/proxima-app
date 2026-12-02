@@ -5,3 +5,8 @@
 /jest.config.*
 *.test.*
 *.spec.*
+
+# Notes for developers and agents, not part of the app
+/AGENTS.md
+/CLAUDE.md
+/RELEASE_NOTES.md
