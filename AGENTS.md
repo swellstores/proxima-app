@@ -4,11 +4,13 @@ Proxima, a Swell storefront app built with Astro and React that runs Shopify-sty
 
 ## Releases
 
-Swell releases this app from master on GitHub. Merging to master is the release.
+This repository is the source of Proxima on the Swell App Store. Swell releases it from master: merging to master is the release.
 
-- Never run `swell app push`, `swell app version` or `swell app release` for this app yourself. Swell runs them after every merge to master.
+### Contributing to this repository
+
+- Don't run `swell app push`, `swell app version` or `swell app release` against Swell's copy of the app. Swell runs them after every merge to master.
 - Write release notes in `RELEASE_NOTES.md` at the root of this repo, in the same pull request as the change. Say what changed for merchants, in plain words. Add your lines to what's already there; don't replace another change's notes.
-- The first line is the version's short description. The whole file becomes the version's public release notes. For example:
+- The first line is the version's short description. The whole file becomes the release notes on the app's Swell App Store page. For example:
 
   ```
   A cart drawer that shows the total while it updates.
@@ -16,8 +18,15 @@ Swell releases this app from master on GitHub. Merging to master is the release.
   - **Cart drawer.** Items appear in the cart at once, and only the total and Checkout show they're loading.
   ```
 
-- Swell makes a new version only when `RELEASE_NOTES.md` has notes. It uses them, then empties the file in that version's commit. A merge that changes nothing merchants see (comments, tests, internal docs) leaves the file empty and makes no new version.
+- Swell makes a new version only when `RELEASE_NOTES.md` has notes, then empties the file. A change merchants don't see (comments, tests, internal docs) leaves it empty and makes no new version.
 - Swell owns the version number. Don't change `version` in swell.json.
+
+### Running your own copy
+
+If you forked this app to run it on your own store, you release it yourself:
+
+- Push and release with `swell app push`, `swell app version` and `swell app release`, and manage `version` in swell.json.
+- `RELEASE_NOTES.md` is only for Swell's releases. Use `swell app version -m` for your own notes.
 
 ## Commits and pull requests
 
