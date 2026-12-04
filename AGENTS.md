@@ -8,7 +8,7 @@ This repository is the source of Proxima on the Swell App Store. Swell releases 
 
 ### Contributing to this repository
 
-- Don't run `swell app push`, `swell app version` or `swell app release` against Swell's copy of the app. Swell runs them after every merge to master.
+- You can always run `swell app push` to try a change: it makes a development version on the store you push to (for Swell's copy, the `swell-apps` store), which doesn't affect versions or releases. Never run `swell app version` or `swell app release` against Swell's copy of the app: Swell makes and releases versions after every merge to master.
 - Write release notes in `RELEASE_NOTES.md` at the root of this repo, in the same pull request as the change. Say what changed for merchants, in plain words. Add your lines to what's already there; don't replace another change's notes.
 - The first line is the version's short description. The whole file becomes the release notes on the app's Swell App Store page. For example:
 
