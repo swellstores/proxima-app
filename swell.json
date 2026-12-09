@@ -5,6 +5,7 @@
 	"version": "1.0.141",
 	"description": "Runs Shopify-style Liquid themes on Swell",
 	"repository_url": "https://github.com/swellstores/proxima-app",
+	"support_email": "support@swell.is",
 	"storefront": {
 		"theme": {
 			"provider": "app",
