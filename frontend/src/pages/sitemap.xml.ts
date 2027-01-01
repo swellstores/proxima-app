@@ -1,8 +1,10 @@
 import { initSwell } from '@/swell';
 import { createHtmlCache } from '@/utils/html-cache';
+import { logger } from '@/utils/logger';
+import { getSiteOrigin } from '@/utils/site-origin';
 
 import type { APIContext, APIRoute } from 'astro';
-import type { HtmlCache, Swell } from '@swell/apps-sdk';
+import type { HtmlCache, Swell, SwellData } from '@swell/apps-sdk';
 
 interface SitemapFile {
   index: number;
@@ -21,17 +23,6 @@ export const GET: APIRoute = async (context) => {
   if (!Number.isFinite(index) || index < 0) {
     return new Response(null, { status: 404 });
   }
-
-  const protocol =
-    context.request.headers.get('x-forwarded-proto')?.trim().toLowerCase() ===
-    'https'
-      ? 'https:'
-      : 'http:';
-  const host =
-    context.request.headers.get('swell-storefront-host') ||
-    context.request.headers.get('x-forwarded-host') ||
-    context.request.headers.get('host') ||
-    context.url.host;
 
   const htmlCache = createHtmlCache(context);
 
@@ -57,8 +48,16 @@ export const GET: APIRoute = async (context) => {
     }
   }
 
-  const files = await collectSiteLinks(initSwell(context)).then((links) =>
-    generateSitemapFiles(`${protocol}//${host}`, links),
+  const swell = initSwell(context);
+
+  const [store, links] = await Promise.all([
+    getStoreSettings(swell),
+    collectSiteLinks(swell),
+  ]);
+
+  const files = generateSitemapFiles(
+    getSiteOrigin(context.request, store),
+    links,
   );
 
   if (htmlCache) {
@@ -88,6 +87,19 @@ export const GET: APIRoute = async (context) => {
     headers,
   });
 };
+
+async function getStoreSettings(swell: Swell): Promise<SwellData | null> {
+  try {
+    const settings = await swell.storefront.request<{ store?: SwellData }>(
+      'get',
+      '/settings',
+    );
+    return settings?.store ?? null;
+  } catch (err) {
+    logger.error(err);
+    return null;
+  }
+}
 
 async function getCategoriesLinks(
   swell: Swell,
@@ -208,6 +220,8 @@ async function getBlogsLinks(
       'date_updated',
       'date_created',
     ],
+    // The category's slug is only read with its record
+    expand: ['category'],
   };
 
   let response = await swell.storefront.content.list(source, query);
